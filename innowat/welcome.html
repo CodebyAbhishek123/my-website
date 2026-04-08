@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Welcome to Innowati - Student Innovation Ecosystem</title>
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@400;600;700;800&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --teal-dark: #0d3d4a;
+    --teal-mid: #1a6b7c;
+    --teal-bright: #2b9aaf;
+    --gold: #f5c518;
+    --gold-light: #ffe066;
+    --cream: #f5f0e8;
+    --white: #ffffff;
+    --dark: #071c22;
+    --text-muted: #7ab5c1;
+  }
+
+  * { margin: 0; padding: 0; box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+
+  body {
+    font-family: 'DM Sans', sans-serif;
+    background: var(--dark);
+    color: var(--white);
+    overflow-x: hidden;
+  }
+
+  /* HEADER */
+  header {
+    padding: 1.5rem 2rem;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: rgba(7,28,34,0.8);
+    border-bottom: 1px solid rgba(43,154,175,0.1);
+  }
+
+  .header-logo {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.5rem;
+    font-weight: 800;
+    color: var(--gold);
+    letter-spacing: -0.5px;
+  }
+
+  .header-logo span { color: var(--teal-bright); }
+
+  .header-cta {
+    display: flex;
+    gap: 1rem;
+    align-items: center;
+  }
+
+  .btn {
+    padding: 0.7rem 1.4rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    font-size: 0.85rem;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-login {
+    background: transparent;
+    color: var(--text-muted);
+    border: 1px solid rgba(43,154,175,0.3);
+  }
+
+  .btn-login:hover {
+    color: var(--white);
+    border-color: var(--teal-bright);
+  }
+
+  .btn-signup {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  .btn-signup:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 24px rgba(245,197,24,0.35);
+  }
+
+  /* WELCOME HERO */
+  .welcome-hero {
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    padding: 4rem 2rem;
+    position: relative;
+    overflow: hidden;
+  }
+
+  .hero-bg {
+    position: absolute;
+    inset: 0;
+    background: radial-gradient(ellipse 80% 60% at 50% 40%, rgba(26,107,124,0.3) 0%, transparent 70%),
+                radial-gradient(ellipse 40% 40% at 80% 20%, rgba(245,197,24,0.08) 0%, transparent 60%);
+    z-index: 0;
+  }
+
+  .hero-grid {
+    position: absolute;
+    inset: 0;
+    background-image: linear-gradient(rgba(43,154,175,0.05) 1px, transparent 1px),
+                      linear-gradient(90deg, rgba(43,154,175,0.05) 1px, transparent 1px);
+    background-size: 60px 60px;
+    z-index: 1;
+  }
+
+  .welcome-content {
+    position: relative;
+    z-index: 2;
+    text-align: center;
+    max-width: 820px;
+    margin: 0 auto;
+  }
+
+  .welcome-badge {
+    display: inline-block;
+    background: rgba(43,154,175,0.1);
+    border: 1px solid rgba(43,154,175,0.3);
+    color: var(--teal-bright);
+    padding: 0.6rem 1.2rem;
+    border-radius: 50px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 1.5rem;
+    letter-spacing: 0.5px;
+  }
+
+  .welcome-title {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2.5rem, 6vw, 4.5rem);
+    font-weight: 800;
+    letter-spacing: -1.5px;
+    margin-bottom: 1.5rem;
+    line-height: 1.2;
+  }
+
+  .welcome-title .accent { color: var(--gold); }
+  .welcome-title .accent2 { color: var(--teal-bright); }
+
+  .welcome-subtitle {
+    font-size: 1.3rem;
+    color: var(--text-muted);
+    margin-bottom: 2rem;
+    line-height: 1.8;
+    max-width: 700px;
+    margin-left: auto;
+    margin-right: auto;
+  }
+
+  .welcome-cta {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    align-items: center;
+    margin-bottom: 3rem;
+  }
+
+  .cta-primary {
+    background: linear-gradient(135deg, var(--gold), var(--gold-light));
+    color: var(--dark);
+    padding: 1.1rem 2.5rem;
+    font-size: 1rem;
+    font-weight: 800;
+    border-radius: 50px;
+    text-decoration: none;
+    display: inline-block;
+    transition: transform 0.2s, box-shadow 0.2s;
+  }
+
+  .cta-primary:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 15px 40px rgba(245,197,24,0.4);
+  }
+
+  .cta-secondary {
+    color: var(--text-muted);
+    text-decoration: none;
+    font-size: 0.95rem;
+    transition: color 0.2s;
+  }
+
+  .cta-secondary:hover {
+    color: var(--white);
+  }
+
+  /* FEATURES SECTION */
+  .features {
+    padding: 5rem 2rem;
+    background: linear-gradient(180deg, rgba(13,61,74,0.05) 0%, transparent 100%);
+  }
+
+  .features-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .section-intro {
+    text-align: center;
+    margin-bottom: 4rem;
+  }
+
+  .section-intro h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(2rem, 4vw, 3rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .section-intro p {
+    color: var(--text-muted);
+    font-size: 1.05rem;
+    max-width: 600px;
+    margin: 0 auto;
+  }
+
+  .features-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 2rem;
+  }
+
+  .feature-card {
+    background: rgba(7,28,34,0.8);
+    backdrop-filter: blur(14px);
+    border: 1px solid rgba(43,154,175,0.15);
+    border-radius: 18px;
+    padding: 2rem;
+    transition: transform 0.3s, box-shadow 0.3s, border-color 0.3s;
+  }
+
+  .feature-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 20px 40px rgba(0,0,0,0.3);
+    border-color: rgba(43,154,175,0.35);
+  }
+
+  .feature-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .feature-card h3 {
+    font-family: 'Syne', sans-serif;
+    font-size: 1.2rem;
+    font-weight: 700;
+    margin-bottom: 0.75rem;
+    color: var(--white);
+  }
+
+  .feature-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    line-height: 1.7;
+  }
+
+  /* TARGET AUDIENCE */
+  .target-audience {
+    padding: 5rem 2rem;
+    background: rgba(7,28,34,0.6);
+  }
+
+  .audience-container {
+    max-width: 1100px;
+    margin: 0 auto;
+  }
+
+  .audience-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 2rem;
+  }
+
+  .audience-card {
+    background: linear-gradient(135deg, rgba(43,154,175,0.1), rgba(245,197,24,0.05));
+    border: 1px solid rgba(43,154,175,0.2);
+    border-radius: 16px;
+    padding: 1.8rem;
+    text-align: center;
+  }
+
+  .audience-emoji {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+    display: block;
+  }
+
+  .audience-card h4 {
+    font-family: 'Syne', sans-serif;
+    margin-bottom: 0.75rem;
+    color: var(--gold);
+  }
+
+  .audience-card p {
+    color: var(--text-muted);
+    font-size: 0.95rem;
+  }
+
+  /* CTA SECTION */
+  .final-cta {
+    padding: 5rem 2rem;
+    background: linear-gradient(135deg, rgba(26,107,124,0.2) 0%, rgba(245,197,24,0.05) 100%);
+    text-align: center;
+  }
+
+  .final-cta-content {
+    max-width: 700px;
+    margin: 0 auto;
+  }
+
+  .final-cta h2 {
+    font-family: 'Syne', sans-serif;
+    font-size: clamp(1.8rem, 3vw, 2.8rem);
+    font-weight: 800;
+    margin-bottom: 1rem;
+  }
+
+  .final-cta p {
+    color: var(--text-muted);
+    font-size: 1rem;
+    margin-bottom: 2.5rem;
+  }
+
+  .cta-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1.5rem;
+    justify-content: center;
+  }
+
+  .btn-lg {
+    padding: 1rem 2.2rem;
+    font-size: 0.95rem;
+    border-radius: 50px;
+    text-decoration: none;
+    font-weight: 700;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: inline-block;
+    border: none;
+    cursor: pointer;
+  }
+
+  .btn-lg-primary {
+    background: var(--gold);
+    color: var(--dark);
+  }
+
+  .btn-lg-primary:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 30px rgba(245,197,24,0.35);
+  }
+
+  .btn-lg-secondary {
+    background: transparent;
+    color: var(--white);
+    border: 2px solid var(--white);
+  }
+
+  .btn-lg-secondary:hover {
+    background: var(--white);
+    color: var(--dark);
+  }
+
+  /* FOOTER */
+  footer {
+    padding: 2rem;
+    text-align: center;
+    color: var(--text-muted);
+    font-size: 0.85rem;
+    border-top: 1px solid rgba(43,154,175,0.1);
+  }
+
+  footer a {
+    color: var(--teal-bright);
+    text-decoration: none;
+  }
+
+  footer a:hover {
+    text-decoration: underline;
+  }
+
+  @media (max-width: 768px) {
+    header {
+      flex-direction: column;
+      gap: 1rem;
+      text-align: center;
+    }
+
+    .welcome-subtitle {
+      font-size: 1rem;
+    }
+
+    .welcome-cta {
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .cta-buttons {
+      flex-direction: column;
+      align-items: stretch;
+    }
+
+    .btn-lg {
+      width: 100%;
+      text-align: center;
+    }
+  }
+</style>
+</head>
+<body>
+  <header>
+    <div class="header-logo">Innowati<span>.</span></div>
+    <div class="header-cta">
+      <a href="login.html" class="btn btn-login">Login</a>
+      <a href="signup.html" class="btn btn-signup">Sign Up</a>
+    </div>
+  </header>
+
+  <!-- WELCOME HERO -->
+  <section class="welcome-hero">
+    <div class="hero-bg"></div>
+    <div class="hero-grid"></div>
+    <div class="welcome-content">
+      <span class="welcome-badge">🚀 INNOWATI STUDENT ECOSYSTEM</span>
+      <h1 class="welcome-title">
+        Where Student <span class="accent">Innovation</span> Meets <span class="accent2">Real Opportunity</span>
+      </h1>
+      <p class="welcome-subtitle">
+        Designed for grades 6-12, Innowati connects students with mentors, peers, and real-world projects. Build skills in coding, AI, game development, and more while connecting with learners from schools everywhere.
+      </p>
+      <div class="welcome-cta">
+        <a href="signup.html" class="cta-primary">Get Started Free →</a>
+        <a href="index.html" class="cta-secondary">Learn More About Innowati</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- FEATURES -->
+  <section class="features">
+    <div class="features-container">
+      <div class="section-intro">
+        <h2>Why Join Innowati?</h2>
+        <p>A complete ecosystem designed to help every student build skills, create projects, and discover their path.</p>
+      </div>
+
+      <div class="features-grid">
+        <div class="feature-card">
+          <span class="feature-icon">🎓</span>
+          <h3>Grade-Aligned Learning</h3>
+          <p>Curriculum built specifically for grades 6-12, matched to school milestones and your learning level.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🤝</span>
+          <h3>Cross-School Connections</h3>
+          <p>Collaborate with peers from different schools on projects, hackathons, and challenges.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🚀</span>
+          <h3>Build Real Projects</h3>
+          <p>Create apps, games, websites, and digital campaigns that matter. Add them to your portfolio.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">👨‍🏫</span>
+          <h3>Expert Mentorship</h3>
+          <p>Get guidance from industry professionals and experienced mentors in your chosen fields.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">🏆</span>
+          <h3>Showcase Your Work</h3>
+          <p>Display your projects in a shared hub, celebrate achievements, and build your professional profile.</p>
+        </div>
+
+        <div class="feature-card">
+          <span class="feature-icon">💼</span>
+          <h3>Career Clarity</h3>
+          <p>Explore different skills early and discover careers that match your passion and strengths.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- TARGET AUDIENCE -->
+  <section class="target-audience">
+    <div class="audience-container">
+      <div class="section-intro" style="margin-bottom: 3rem;">
+        <h2>Built for Everyone</h2>
+        <p>Whether you're just starting or ready to dive deep, there's a place for you in Innowati.</p>
+      </div>
+
+      <div class="audience-grid">
+        <div class="audience-card">
+          <span class="audience-emoji">👦</span>
+          <h4>Students 6-12</h4>
+          <p>Learn coding, design, and modern tech while building real projects with peers.</p>
+        </div>
+
+        <div class="audience-card">
+          <span class="audience-emoji">🏫</span>
+          <h4>Schools & Teachers</h4>
+          <p>Access workshops, curriculum, and mentorship resources for your students.</p>
+        </div>
+
+        <div class="audience-card">
+          <span class="audience-emoji">👨‍💼</span>
+          <h4>Mentors & Professionals</h4>
+          <p>Guide the next generation of innovators and build your professional network.</p>
+        </div>
+
+        <div class="audience-card">
+          <span class="audience-emoji">🤝</span>
+          <h4>Partners & Sponsors</h4>
+          <p>Connect with emerging talent, support innovation, and build brand loyalty.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="final-cta">
+    <div class="final-cta-content">
+      <h2>Ready to Begin Your Innovation Journey?</h2>
+      <p>Join thousands of students discovering skills, connecting with peers, and building their futures through Innowati.</p>
+      <div class="cta-buttons">
+        <a href="signup.html" class="btn-lg btn-lg-primary">Create Your Account</a>
+        <a href="index.html" class="btn-lg btn-lg-secondary">Explore Full Platform</a>
+      </div>
+    </div>
+  </section>
+
+  <footer>
+    <p>Innowati © 2026 • For grades 6-12 students • <a href="#">Terms & Privacy</a> • <a href="#">Contact Us</a></p>
+    <p style="margin-top: 0.5rem;">Team Innowati · GEC Daman, GTU</p>
+  </footer>
+</body>
+</html>
